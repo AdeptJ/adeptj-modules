@@ -419,6 +419,20 @@
             </exclusions>
         </dependency>
 
+        <!--
+            TEST SCOPE ONLY: resteasy-validator-provider is used with classmate excluded in this
+            OSGi bundle (classmate is wired by the OSGi container at runtime), but
+            GeneralValidatorImpl's constructor instantiates com.fasterxml.classmate.TypeResolver
+            directly, so constructing ValidatorContextResolver fails with NoClassDefFoundError
+            in a plain JVM test run without this artifact on the test classpath.
+        -->
+        <dependency>
+            <groupId>com.fasterxml</groupId>
+            <artifactId>classmate</artifactId>
+            <version>1.8.0</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
 </project>

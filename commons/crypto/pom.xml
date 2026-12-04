@@ -151,6 +151,16 @@
             <artifactId>spring-security-crypto</artifactId>
         </dependency>
 
+        <!--
+            BCryptPasswordEncoder uses commons-utils RandomGenerators, whose com.fasterxml.uuid
+            dependency is 'provided' and therefore not transitive. Declare it so tests can load
+            RandomGenerators. It stays out of the bundle because the managed scope is 'provided'.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.uuid</groupId>
+            <artifactId>java-uuid-generator</artifactId>
+        </dependency>
+
         <!-- Test dependencies -->
 
         <dependency>

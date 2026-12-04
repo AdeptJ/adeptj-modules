@@ -156,5 +156,17 @@
             <artifactId>annotations</artifactId>
         </dependency>
 
+        <!--
+            Test dependency: RequestIdInitializer mints the REQ_ID value through
+            RandomGenerators.uuidString() from adeptj-modules-commons-utils, and that helper needs
+            com.fasterxml.uuid at runtime. The OSGi container provides it in production, so only the
+            tests need it and it is never packaged into the bundle.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.uuid</groupId>
+            <artifactId>java-uuid-generator</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 </project>

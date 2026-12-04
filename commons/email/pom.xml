@@ -36,6 +36,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <angus-mail.version>2.0.5</angus-mail.version>
     </properties>
 
     <!-- Project Information -->
@@ -137,6 +138,19 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
+        </dependency>
+
+        <!--
+            Test only: the Jakarta Mail implementation (providers + StreamProvider). The module
+            ships against jakarta.mail-api alone, which is correct for an OSGi bundle, but tests
+            cannot build a MimeMessage or look up the "smtp" transport without an implementation.
+            'test' scope keeps it out of the bundle.
+        -->
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-mail</artifactId>
+            <version>${angus-mail.version}</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

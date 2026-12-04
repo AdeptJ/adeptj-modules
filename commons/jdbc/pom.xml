@@ -36,6 +36,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <h2.version>2.5.252</h2.version>
     </properties>
 
     <!-- Project Information -->
@@ -149,6 +150,18 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
+        </dependency>
+
+        <!--
+            Test only: an embedded JDBC driver so HikariDataSourceService can actually be
+            activated and exercised in tests. Not managed by adeptj-parent, and 'test' scope
+            keeps it out of the OSGi bundle.
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

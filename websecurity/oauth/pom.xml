@@ -165,5 +165,18 @@
             <artifactId>annotations</artifactId>
         </dependency>
 
+        <!--
+            Test dependency: the OAuth JAX-RS resources build their redirects with
+            Response.seeOther(...), which needs a RuntimeDelegate implementation. AdeptJ ships
+            RESTEasy, so the very same implementation is used by the tests. It is never packaged
+            into the bundle.
+        -->
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-core</artifactId>
+            <version>${resteasy.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 </project>

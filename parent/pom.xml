@@ -41,6 +41,13 @@
         <skipITs>true</skipITs>
         <bnd.version>7.5.0</bnd.version>
         <adeptj-maven-plugin.version>1.9.1</adeptj-maven-plugin.version>
+        <!--
+            Jakarta JSON-P / JSON-B implementations, required to run tests that exercise
+            JakartaJsonUtil. The APIs are 'provided' by the OSGi container at runtime, so these
+            implementations are test scope only and never packaged into a bundle.
+        -->
+        <parsson.version>1.1.9</parsson.version>
+        <yasson.version>3.0.7</yasson.version>
         <!-- AdeptJ Maven Plugin properties start -->
         <adeptj.base.url>http://localhost:8080</adeptj.base.url>
         <adeptj.console.url>/system/console</adeptj.console.url>
@@ -96,6 +103,52 @@
         <connection>scm:git:git@github.com:AdeptJ/adeptj-modules.git</connection>
         <developerConnection>scm:git:git@github.com:AdeptJ/adeptj-modules.git</developerConnection>
     </scm>
+
+    <!--
+        Test dependencies are declared here so that every module inherits them.
+        Versions are managed by adeptj-parent (junit-bom import + mockito).
+    -->
+    <dependencies>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.eclipse.parsson</groupId>
+            <artifactId>parsson</artifactId>
+            <version>${parsson.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.eclipse.yasson</groupId>
+            <artifactId>yasson</artifactId>
+            <version>${yasson.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
 
     <build>
 
@@ -153,6 +206,22 @@
                     <groupId>com.adeptj</groupId>
                     <artifactId>adeptj-maven-plugin</artifactId>
                     <version>${adeptj-maven-plugin.version}</version>
+                </plugin>
+
+                <!--
+                    Surefire picks up the version from adeptj-parent. The unit tests use Mockito, whose
+                    Byte Buddy agent is attached at runtime, and JDK 21 warns about every dynamically
+                    loaded agent. Enabling dynamic agent loading keeps that warning out of the build log.
+                    The argument inherited from adeptj-parent was removed from the JDK in 17, so it is
+                    replaced here instead of being carried along.
+                -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                    <configuration>
+                        <argLine>-XX:+EnableDynamicAgentLoading</argLine>
+                    </configuration>
                 </plugin>
 
             </plugins>

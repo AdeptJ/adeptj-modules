@@ -96,6 +96,23 @@
                 <artifactId>bnd-maven-plugin</artifactId>
             </plugin>
 
+            <!--
+                The tests of this module assert what the logging classes hand to SLF4J, and they can
+                only do that if they are the SLF4J backend themselves: a recording provider is
+                registered under src/test/resources/META-INF/services. The slf4j-simple backend that
+                every module inherits from the parent is therefore kept off this module's test
+                classpath, because with two providers SLF4J's choice would depend on classpath order.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <classpathDependencyExcludes>
+                        <classpathDependencyExclude>org.slf4j:slf4j-simple</classpathDependencyExclude>
+                    </classpathDependencyExcludes>
+                </configuration>
+            </plugin>
+
         </plugins>
 
     </build>
@@ -130,6 +147,18 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
+        </dependency>
+
+        <!--
+            Test scope only. org.osgi.service.log declares org.osgi.framework as provided, but the
+            LogEntry and LogReaderService contracts reference Bundle and ServiceReference, which
+            Mockito has to resolve when it creates the test doubles. The version comes from
+            adeptj-osgi-bom.
+        -->
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.framework</artifactId>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

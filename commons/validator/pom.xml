@@ -138,5 +138,30 @@
             <artifactId>hibernate-validator</artifactId>
         </dependency>
 
+        <!--
+            Test scope only. Hibernate Validator 9 needs JBoss Logging and a Jakarta EL
+            implementation to build a ValidatorFactory (message interpolation). Both are excluded /
+            provided in the OSGi build because the container supplies them at runtime, so the unit
+            tests have to carry them themselves.
+        -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.el</groupId>
+            <artifactId>jakarta.el-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.glassfish.expressly</groupId>
+            <artifactId>expressly</artifactId>
+            <version>6.0.0</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 </project>

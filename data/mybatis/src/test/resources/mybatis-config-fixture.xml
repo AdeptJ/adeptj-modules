@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<!--
+  A MyBatis configuration that is deliberately NOT at META-INF/mybatis-config.xml.
+
+  MyBatisLifecycle looks the file up under META-INF/mybatis-config.xml, so this copy is invisible to that
+  lookup; MyBatisLifecycleTest serves it from there through a dedicated ClassLoader. Keeping it out of
+  META-INF is what lets the "resource missing" branch stay testable.
+
+  There is no environments element on purpose: the lifecycle always installs its own Environment from the
+  injected DataSourceService, and naming a DataSource here would require a JDBC driver. Everything below is
+  a per-Configuration setting, so parsing this file is observable without touching a database.
+-->
+<configuration>
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <setting name="cacheEnabled" value="false"/>
+        <setting name="defaultStatementTimeout" value="30"/>
+    </settings>
+</configuration>

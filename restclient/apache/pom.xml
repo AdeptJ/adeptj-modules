@@ -197,6 +197,19 @@
             </exclusions>
         </dependency>
 
+        <!--
+            HttpClient 4's PoolingHttpClientConnectionManager and CloseableHttpClient resolve
+            org.apache.commons.logging at runtime, but commons-logging is excluded from the
+            httpclient dependency above. It is supplied by the OSGi container at runtime, so it
+            is only needed to be able to run the unit tests.
+        -->
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <version>1.4.0</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
 </project>

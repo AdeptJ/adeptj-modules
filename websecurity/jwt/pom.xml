@@ -165,6 +165,29 @@
             <artifactId>junit-jupiter</artifactId>
         </dependency>
 
+        <!--
+            jjwt-impl holds the JwtParser/JwtBuilder implementations that jjwt-api looks up with
+            the ServiceLoader at runtime. The OSGi container provides them at runtime, so this is
+            test scope only and is never packaged into the bundle.
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            JwtServiceImpl calls RandomGenerators.uuidString() from adeptj-modules-commons-utils to
+            mint the jti claim, and that helper needs com.fasterxml.uuid at runtime. It is provided
+            by the container in production, so only the tests need it here.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.uuid</groupId>
+            <artifactId>java-uuid-generator</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
 </project>
